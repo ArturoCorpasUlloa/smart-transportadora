@@ -9,7 +9,6 @@ import {
   X,
   MessageCircle,
   Truck,
-  Snowflake,
   Route as RouteIcon,
   Moon,
   Sun,
@@ -38,7 +37,13 @@ const nav = [
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#inicio" className="flex items-center gap-2" aria-label="Smart Transportadora, inicio">
-      <span className="grid size-10 place-items-center rounded-lg bg-royal font-display text-2xl font-black italic text-primary-foreground">S</span>
+      <img
+        src="/images/smart-logo.png"
+        alt=""
+        width={48}
+        height={42}
+        className="h-10 w-12 rounded-md bg-white object-contain p-0.5"
+      />
       <span className="leading-none">
         <span className={`block font-display text-2xl font-black italic tracking-tight ${light ? "text-primary-foreground" : "text-foreground"}`}>SMART</span>
         <span className={`block text-[10px] font-semibold tracking-[0.35em] ${light ? "text-silver" : "text-muted-foreground"}`}>TRANSPORTADORA</span>
@@ -110,7 +115,7 @@ export function Hero() {
             Transporte de carga en la Costa Caribe que <span className="text-silver">conecta destinos</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg text-primary-foreground/80">
-            Cargamos tu confianza, entregamos soluciones. Movemos tu mercancía entre Santa Marta, Barranquilla y Valledupar con camiones furgón propios.
+            Cargamos tu confianza, entregamos soluciones. Movemos tu mercancía entre Santa Marta, Barranquilla, Cartagena y Valledupar con camiones furgón propios.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={TEL} className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 font-semibold text-navy transition hover:bg-silver"><Phone className="size-5" /> Llamar ahora</a>
@@ -130,7 +135,7 @@ export function Hero() {
 }
 
 const services = [
-  { icon: Box, t: "Todo tipo de carga", d: "Liviana, pesada, seca y refrigerada." },
+  { icon: Box, t: "Todo tipo de carga", d: "Liviana, pesada y seca." },
   { icon: Clock, t: "Entregas puntuales", d: "Cumplimos nuestros tiempos de entrega." },
   { icon: ShieldCheck, t: "Carga segura", d: "Cuidamos tu mercancía como si fuera nuestra." },
   { icon: MapPin, t: "Cobertura confiable", d: "Rutas frecuentes y seguimiento constante." },
@@ -256,6 +261,44 @@ const routes: CityRoute[] = [
         licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
         width: 1024,
         height: 768,
+      },
+    ],
+  },
+  {
+    c: "Cartagena",
+    photos: [
+      {
+        src: "/images/cities/cartagena-calle-historica.jpg",
+        alt: "Calle histórica de Cartagena de Indias",
+        caption: "Calle histórica",
+        author: "Zane Bolen",
+        source: "https://unsplash.com/@zanebolen",
+        license: "Unsplash License",
+        licenseUrl: "https://unsplash.com/license",
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/images/cities/cartagena-plaza.jpg",
+        alt: "Plaza en el centro histórico de Cartagena",
+        caption: "Plaza del centro histórico",
+        author: "Zane Bolen",
+        source: "https://unsplash.com/@zanebolen",
+        license: "Unsplash License",
+        licenseUrl: "https://unsplash.com/license",
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/images/cities/cartagena-torre-reloj.jpg",
+        alt: "Torre del Reloj de Cartagena",
+        caption: "Torre del Reloj",
+        author: "Sergio Aguirre",
+        source: "https://unsplash.com/@sergioaguirre",
+        license: "Unsplash License",
+        licenseUrl: "https://unsplash.com/license",
+        width: 1200,
+        height: 900,
       },
     ],
   },
@@ -387,7 +430,7 @@ export function Routes() {
     <section id="rutas" className="bg-secondary py-24">
       <div className="mx-auto max-w-6xl px-4">
         <SectionTitle k="COBERTURA" t="Cubrimos las rutas de la Costa" />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {routes.map((route) => (
             <CityCarousel key={route.c} route={route} />
           ))}
@@ -400,7 +443,7 @@ export function Routes() {
 export function Fleet() {
   const items = [
     { i: Truck, t: "Camiones furgón cerrados", d: "Tu carga protegida del clima y a salvo." },
-    { i: Snowflake, t: "Carga seca y refrigerada", d: "Opciones para cada tipo de mercancía." },
+    { i: Box, t: "Carga liviana, pesada y seca", d: "Soluciones para distintos tipos de mercancía." },
     { i: RouteIcon, t: "Seguimiento constante", d: "Sabes dónde está tu envío en todo momento." },
   ];
   return (
@@ -422,7 +465,7 @@ export function Fleet() {
 }
 
 export function Why() {
-  const stats = [["3", "Ciudades conectadas"], ["100%", "Carga asegurada"], ["24/7", "Atención por WhatsApp"], ["+1.000", "Entregas realizadas"]];
+  const stats = [["4", "Ciudades conectadas"], ["100%", "Carga asegurada"], ["24/7", "Atención por WhatsApp"], ["+1.000", "Entregas realizadas"]];
   return (
     <section aria-label="Por qué elegirnos" className="bg-hero py-20 text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 text-center sm:grid-cols-2 lg:grid-cols-4">
@@ -466,7 +509,7 @@ export function Footer() {
     <footer className="bg-navy text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div><Logo light /><p className="mt-4 font-display text-xl italic text-silver">Tu mejor opción en transporte</p></div>
-        <div><h2 className="font-display text-lg font-bold uppercase">Rutas</h2><ul className="mt-2 space-y-1 text-sm text-silver"><li>Santa Marta</li><li>Barranquilla</li><li>Valledupar</li></ul></div>
+        <div><h2 className="font-display text-lg font-bold uppercase">Rutas</h2><ul className="mt-2 space-y-1 text-sm text-silver"><li>Santa Marta</li><li>Barranquilla</li><li>Cartagena</li><li>Valledupar</li></ul></div>
         <div><h2 className="font-display text-lg font-bold uppercase">Contacto</h2><a href={WA} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sm text-silver hover:text-primary-foreground">{PHONE} · WhatsApp</a></div>
       </div>
       <details className="mx-auto max-w-6xl px-4 pb-6 text-xs text-silver">

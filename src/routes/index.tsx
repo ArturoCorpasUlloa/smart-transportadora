@@ -3,7 +3,7 @@ import { Header, Hero, Services, Routes, Fleet, Why, Contact, Footer } from "@/c
 
 const title = "Transporte de carga en la Costa Caribe | Smart Transportadora";
 const description =
-  "Transportadora de carga en la Costa Caribe colombiana. Envíos de carga liviana, pesada, seca y refrigerada entre Santa Marta, Barranquilla y Valledupar. Cotiza por WhatsApp: 304 620 4315.";
+  "Transportadora de carga en la Costa Caribe colombiana. Envíos de carga liviana, pesada y seca entre Santa Marta, Barranquilla, Cartagena y Valledupar. Cotiza por WhatsApp: 304 620 4315.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -13,8 +13,8 @@ const jsonLd = {
   description,
   telephone: "+573046204315",
   address: { "@type": "PostalAddress", addressCountry: "CO", addressRegion: "Caribe" },
-  areaServed: ["Santa Marta", "Barranquilla", "Valledupar"].map((name) => ({ "@type": "City", name })),
-  makesOffer: ["Carga liviana", "Carga pesada", "Carga seca", "Carga refrigerada"].map((name) => ({
+  areaServed: ["Santa Marta", "Barranquilla", "Cartagena", "Valledupar"].map((name) => ({ "@type": "City", name })),
+  makesOffer: ["Carga liviana", "Carga pesada", "Carga seca"].map((name) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name },
   })),
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title },
       { name: "description", content: description },
-      { name: "keywords", content: "transporte de carga, transportadora, Santa Marta, Barranquilla, Valledupar, camiones furgón, carga refrigerada" },
+      { name: "keywords", content: "transporte de carga, transportadora, Santa Marta, Barranquilla, Cartagena, Valledupar, camiones furgón" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
