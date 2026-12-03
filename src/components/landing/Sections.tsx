@@ -34,6 +34,33 @@ const nav = [
   ["Contacto", "#contacto"],
 ] as const;
 
+const fleetPhotos = [
+  {
+    src: "/images/fleet/vehicle-01.png",
+    alt: "Camión JAC blanco y azul de la flota, visto de frente y de lado.",
+    width: 295,
+    height: 310,
+  },
+  {
+    src: "/images/fleet/vehicle-02.png",
+    alt: "Camión JAC blanco y azul, vista cercana de la cabina.",
+    width: 242,
+    height: 410,
+  },
+  {
+    src: "/images/fleet/vehicle-03.png",
+    alt: "Camión furgón azul y blanco de la flota, visto de lado.",
+    width: 458,
+    height: 385,
+  },
+  {
+    src: "/images/fleet/vehicle-04.png",
+    alt: "Camión Foton azul y blanco de la flota, visto de frente y de lado.",
+    width: 297,
+    height: 258,
+  },
+] as const;
+
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#inicio" className="flex items-center gap-2" aria-label="Smart Transportadora, inicio">
@@ -123,7 +150,14 @@ export function Hero() {
           </div>
         </div>
         <div className="relative">
-          <img src="/images/fleet-truck.jpg" alt="Camión de carga circulando por una carretera" width={1400} height={875} fetchPriority="high" className="aspect-[16/10] w-full rounded-xl object-cover shadow-card ring-1 ring-primary-foreground/20" />
+          <img
+            src={fleetPhotos[2].src}
+            alt={fleetPhotos[2].alt}
+            width={fleetPhotos[2].width}
+            height={fleetPhotos[2].height}
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-xl bg-white object-contain p-1 shadow-card ring-1 ring-primary-foreground/20"
+          />
           <div className="absolute -bottom-5 -left-4 rounded-lg bg-background px-5 py-3 text-foreground shadow-card">
             <p className="font-display text-xl font-black italic leading-none">Transportamos más que carga</p>
             <p className="text-xs text-muted-foreground">Tu mejor opción en transporte</p>
@@ -448,7 +482,20 @@ export function Fleet() {
   ];
   return (
     <section id="flota" className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 md:grid-cols-2">
-      <img src="/images/fleet-trucks.jpg" alt="Camiones de carga estacionados en una bodega" loading="lazy" decoding="async" width={800} height={300} className="w-full rounded-xl shadow-card" />
+      <div className="grid grid-cols-2 gap-3">
+        {fleetPhotos.map((photo) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            width={photo.width}
+            height={photo.height}
+            className="aspect-[4/3] w-full rounded-lg bg-white object-contain p-1 shadow-card"
+          />
+        ))}
+      </div>
       <div>
         <SectionTitle k="NUESTRA FLOTA" t="Vehículos listos para cada viaje" />
         <ul className="space-y-6">
