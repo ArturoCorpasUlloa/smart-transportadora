@@ -34,30 +34,25 @@ const nav = [
   ["Contacto", "#contacto"],
 ] as const;
 
+const heroFleetPhoto = {
+  src: "/images/fleet/vehicle-03.png",
+  alt: "Camión furgón azul y blanco de la flota, visto de lado.",
+  width: 458,
+  height: 385,
+};
+
 const fleetPhotos = [
   {
-    src: "/images/fleet/vehicle-01.png",
-    alt: "Camión JAC blanco y azul de la flota, visto de frente y de lado.",
-    width: 295,
-    height: 310,
+    src: "/images/fleet/showcase-truck-1.jpg",
+    alt: "Camión furgón azul y blanco de la flota, vista lateral.",
+    width: 460,
+    height: 287,
   },
   {
-    src: "/images/fleet/vehicle-02.png",
-    alt: "Camión JAC blanco y azul, vista cercana de la cabina.",
-    width: 242,
-    height: 410,
-  },
-  {
-    src: "/images/fleet/vehicle-03.png",
-    alt: "Camión furgón azul y blanco de la flota, visto de lado.",
-    width: 458,
-    height: 385,
-  },
-  {
-    src: "/images/fleet/vehicle-04.png",
-    alt: "Camión Foton azul y blanco de la flota, visto de frente y de lado.",
-    width: 297,
-    height: 258,
+    src: "/images/fleet/showcase-truck-2.jpg",
+    alt: "Camión furgón azul y blanco de la flota, vista frontal y lateral.",
+    width: 452,
+    height: 287,
   },
 ] as const;
 
@@ -151,10 +146,10 @@ export function Hero() {
         </div>
         <div className="relative">
           <img
-            src={fleetPhotos[2].src}
-            alt={fleetPhotos[2].alt}
-            width={fleetPhotos[2].width}
-            height={fleetPhotos[2].height}
+            src={heroFleetPhoto.src}
+            alt={heroFleetPhoto.alt}
+            width={heroFleetPhoto.width}
+            height={heroFleetPhoto.height}
             fetchPriority="high"
             className="aspect-[4/3] w-full rounded-xl bg-white object-contain p-1 shadow-card ring-1 ring-primary-foreground/20"
           />
@@ -492,7 +487,7 @@ export function Fleet() {
             decoding="async"
             width={photo.width}
             height={photo.height}
-            className="aspect-[4/3] w-full rounded-lg bg-white object-contain p-1 shadow-card"
+            className="aspect-[8/5] w-full rounded-lg bg-white object-cover shadow-card"
           />
         ))}
       </div>
